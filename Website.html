@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Zara K — Portfolio</title>
+  <meta name="description" content="Simple responsive portfolio template" />
+
+  <!-- Simple, modern CSS (embedded for single-file delivery) -->
+  <style>
+    :root{
+      --bg:#0f1724; /* dark navy */
+      --card:#0b1220;
+      --muted:#9aa4b2;
+      --accent:#7c5cff; /* purple */
+      --glass: rgba(255,255,255,0.03);
+      --gap: 18px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      color-scheme: dark;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background:linear-gradient(180deg,var(--bg),#061022 120%);
+      color:#e6eef8;
+      -webkit-font-smoothing:antialiased;
+      line-height:1.45;
+      padding:28px;
+    }
+
+    .container{max-width:1000px;margin:0 auto}
+
+    header{
+      display:flex;align-items:center;justify-content:space-between;margin-bottom:28px;
+    }
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{
+      width:46px;height:46px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#5ad6ff);display:grid;place-items:center;font-weight:700;color:#032;box-shadow:0 6px 20px rgba(124,92,255,0.14);
+    }
+    nav{display:flex;gap:14px;align-items:center}
+    nav a{color:var(--muted);text-decoration:none;padding:8px;border-radius:8px}
+    nav a:hover{color:#fff;background:rgba(255,255,255,0.03)}
+
+    /* hero */
+    .hero{display:grid;grid-template-columns:1fr 320px;gap:var(--gap);align-items:center;margin-bottom:28px}
+    .card{background:var(--card);padding:22px;border-radius:14px;box-shadow:0 8px 30px rgba(2,6,23,0.6);}
+    h1{margin:0 0 8px;font-size:28px}
+    p.lead{margin:0;color:var(--muted)}
+
+    .avatar{width:100%;height:100%;max-width:260px;border-radius:12px;overflow:hidden;background:linear-gradient(180deg,#0b1220,#08111a);display:grid;place-items:center}
+    .avatar img{width:100%;height:auto;display:block}
+
+    /* sections */
+    section{margin-bottom:22px}
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .project{padding:14px;border-radius:10px;background:var(--glass);border:1px solid rgba(255,255,255,0.02)}
+
+    footer{opacity:0.8;color:var(--muted);font-size:14px;padding:10px 0}
+
+    /* contact form */
+    form{display:grid;gap:10px}
+    input,textarea,button,select{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:10px;border-radius:8px;color:inherit}
+    input::placeholder,textarea::placeholder{color:rgba(230,238,248,0.5)}
+    button{cursor:pointer;border:none;padding:10px 14px;background:linear-gradient(90deg,var(--accent),#5ad6ff);color:#021;font-weight:600}
+
+    /* responsive */
+    @media (max-width:880px){
+      .hero{grid-template-columns:1fr;}
+      .grid-3{grid-template-columns:1fr}
+      nav{display:none}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">ZK</div>
+        <div>
+          <div style="font-weight:700">Zara Kiran</div>
+          <div style="font-size:13px;color:var(--muted)">Software Engineer • Portfolio</div>
+        </div>
+      </div>
+
+      <nav>
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="card">
+          <h1>Hi — I'm Zara. I build web apps and developer tools.</h1>
+          <p class="lead">A friendly, minimal portfolio template that you can edit. Includes responsive layout, projects, and contact form (no backend).</p>
+
+          <div style="display:flex;gap:12px;margin-top:18px;flex-wrap:wrap">
+            <a href="#projects" style="text-decoration:none"><button>See projects</button></a>
+            <a href="#contact" style="text-decoration:none"><button style="background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)">Get in touch</button></a>
+          </div>
+
+          <div style="margin-top:18px;color:var(--muted);font-size:14px">
+            <strong>Skills:</strong> HTML • CSS • JavaScript • Python • FastAPI
+          </div>
+        </div>
+
+        <aside class="avatar card" aria-hidden="true">
+          <!-- Replace the SVG below with an actual image if you want -->
+          <svg width="260" height="260" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="avatar placeholder">
+            <defs>
+              <linearGradient id="g" x1="0" x2="1">
+                <stop offset="0" stop-color="#7c5cff"/>
+                <stop offset="1" stop-color="#5ad6ff"/>
+              </linearGradient>
+            </defs>
+            <rect width="100%" height="100%" rx="12" fill="#061022"/>
+            <g transform="translate(20,24)" fill="url(#g)">
+              <circle cx="80" cy="60" r="36" opacity="0.95" />
+              <rect x="10" y="110" width="140" height="28" rx="8"/>
+            </g>
+          </svg>
+        </aside>
+      </section>
+
+      <section id="about" class="card">
+        <h2 style="margin-top:0">About</h2>
+        <p style="color:var(--muted);margin-top:6px">I'm a software engineer with a BA in Software Engineering. I enjoy building useful tools and small web apps. This template is a starting point — edit the HTML below to add your own content, projects, and images.</p>
+      </section>
+
+      <section id="projects">
+        <h2 style="margin-bottom:10px">Projects</h2>
+        <div class="grid-3">
+          <div class="project card">
+            <h3 style="margin:0 0 6px">Project One</h3>
+            <p style="margin:0;color:var(--muted)">A short description of the project. Add links, screenshots, or badges here.</p>
+            <div style="margin-top:12px"><a href="#" style="color:var(--accent);text-decoration:none">View →</a></div>
+          </div>
+
+          <div class="project card">
+            <h3 style="margin:0 0 6px">Project Two</h3>
+            <p style="margin:0;color:var(--muted)">A short description of the project. Replace with your work.</p>
+            <div style="margin-top:12px"><a href="#" style="color:var(--accent);text-decoration:none">View →</a></div>
+          </div>
+
+          <div class="project card">
+            <h3 style="margin:0 0 6px">Project Three</h3>
+            <p style="margin:0;color:var(--muted)">Another short blurb. Show what makes this project interesting.</p>
+            <div style="margin-top:12px"><a href="#" style="color:var(--accent);text-decoration:none">View →</a></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" class="card" style="margin-top:18px">
+        <h2 style="margin-top:0">Contact</h2>
+        <p style="color:var(--muted);margin-bottom:10px">Send a message — this form validates in the browser but doesn't send anywhere. Replace the action with your server or use Formspree/Netlify forms to collect messages.</p>
+
+        <form id="contactForm" onsubmit="return handleSubmit(event)">
+          <input id="name" placeholder="Your name" required />
+          <input id="email" type="email" placeholder="Your email" required />
+          <input id="subject" placeholder="Subject (optional)" />
+          <textarea id="message" rows="5" placeholder="Message" required></textarea>
+          <div style="display:flex;gap:8px;align-items:center">
+            <button type="submit">Send message</button>
+            <div id="status" style="color:var(--muted);font-size:13px"> </div>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <footer>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+        <div>© <strong>Zara Kiran</strong> — {2025}</div>
+        <div style="color:var(--muted)">Made with ❤️ • Edit this file to personalize</div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- small client-side script for form demo and simple interactions -->
+  <script>
+    function handleSubmit(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+      const status = document.getElementById('status');
+      if(!name || !email || !message){
+        status.textContent = 'Please fill required fields.';
+        return false;
+      }
+      // Demo behaviour: show message and reset form
+      status.textContent = 'Thanks — message recorded in the browser (demo).';
+      setTimeout(()=>{
+        status.textContent = '';
+      },3500);
+      e.target.reset();
+      return false;
+    }
+  </script>
+</body>
+</html>
